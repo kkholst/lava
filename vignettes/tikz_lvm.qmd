@@ -56,6 +56,21 @@ from left to right in the order of `vars(m)`, and the user decides which row
 (and optionally which column) each variable is placed in. The code can be
 included in a LaTeX document, or compiled directly to an SVG or PDF figure.
 
+```{r}
+#| results: hide
+#| eval: !expr exists("has_latex") && has_latex
+m <- lvm(c("Alive", "Illness", "Death")) |>
+  regression(Illness ~ Alive) |>
+  regression(Death ~ Illness + Alive)
+tikz_lvm(m, rows = 2, file="illnessdeath.svg")
+```
+
+```{r}
+#| echo: false
+#| eval: !expr exists("has_latex") && has_latex
+fig("illnessdeath.svg")
+```
+
 # A multistate model
 
 As an example we consider a multistate model for a clinical trial, where
