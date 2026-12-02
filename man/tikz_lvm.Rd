@@ -106,7 +106,8 @@ cross another state. 0 gives straight lines only.}
 \item{file}{Optional file name. The format is given by the extension:
 ".svg" (requires \code{latex} and \code{dvisvgm}), ".pdf" (requires \code{pdflatex}),
 otherwise the TikZ code is written (a standalone document if
-\code{standalone=TRUE}).}
+\code{standalone=TRUE}). The figures also require the LaTeX packages
+\code{standalone} and \code{pgf} (TikZ), e.g. \verb{tlmgr install standalone pgf}.}
 }
 \value{
 Character vector (class "tikz") with the TikZ code.

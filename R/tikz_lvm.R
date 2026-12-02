@@ -68,7 +68,8 @@
 ##' @param file Optional file name. The format is given by the extension:
 ##'   ".svg" (requires `latex` and `dvisvgm`), ".pdf" (requires `pdflatex`),
 ##'   otherwise the TikZ code is written (a standalone document if
-##'   `standalone=TRUE`).
+##'   `standalone=TRUE`). The figures also require the LaTeX packages
+##'   `standalone` and `pgf` (TikZ), e.g. `tlmgr install standalone pgf`.
 ##' @return Character vector (class "tikz") with the TikZ code.
 ##' @seealso [mat2lvm()]
 ##' @examples
@@ -510,6 +511,10 @@ compile_tikz <- function(doc, file, format = c("pdf", "svg")) {
       log <- file.path(tmp, "figure.log")
       err <- if (file.exists(log)) grep("^!", readLines(log), value = TRUE)
       if (length(err) == 0) err <- utils::tail(out, 10)
+      if (any(grepl("File `.*' not found", err)))
+        err <- c(err, paste("A LaTeX package is missing. The figures require",
+                            "the LaTeX packages 'standalone' and 'pgf'",
+                            "(e.g. 'tlmgr install standalone pgf')."))
       stop(cmd, " failed:\n", paste(err, collapse = "\n"), call. = FALSE)
     }
   }

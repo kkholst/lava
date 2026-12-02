@@ -119,6 +119,10 @@ test_that("tikz_lvm, output", {
 
   skip_on_cran()
   skip_if(Sys.which("pdflatex") == "", "pdflatex not available")
+  # LaTeX installations may lack the packages used by tikz_lvm
+  texfiles <- suppressWarnings(
+    system2("kpsewhich", c("standalone.cls", "tikz.sty"), stdout = TRUE))
+  skip_if(length(texfiles) < 2, "LaTeX packages standalone/pgf not available")
   f <- tempfile(fileext = ".pdf")
   on.exit(unlink(f), add = TRUE)
   tikz_lvm(mod, rows = 2, file = f)
