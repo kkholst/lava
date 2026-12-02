@@ -139,7 +139,7 @@ tikz_lvm <- function(m,
   ## i), a vector named by state, or a vector in the order of vars(m)
   placement <- function(pos, what) {
     arg <- paste0(what, "s")
-    res <- setNames(rep(NA_real_, n), v)
+    res <- stats::setNames(rep(NA_real_, n), v)
     if (is.list(pos)) {
       for (i in seq_along(pos)) {
         bad <- setdiff(pos[[i]], v)
@@ -222,7 +222,7 @@ tikz_lvm <- function(m,
     lab[nm] <- gsub("\n", "\\\\", newlab, fixed = TRUE)
     lab
   }
-  lab <- setlab(setNames(v, v), v, escape)
+  lab <- setlab(stats::setNames(v, v), v, escape)
   mlab <- labels(m)
   if (!is.null(mlab)) lab <- setlab(lab, mlab, escape)
   if (!is.null(labels)) lab <- setlab(lab, labels, FALSE)
@@ -295,7 +295,7 @@ tikz_lvm <- function(m,
     if (!is.null(a) && var %in% names(a) && !is.na(a[[var]])) a[[var]] else NULL
   }
   geometric <- FALSE
-  shape <- setNames(rep("rectangle", n), v)
+  shape <- stats::setNames(rep("rectangle", n), v)
   nodeopt <- vapply(v, function(var) {
     opt <- character(0)
     s <- nattr("shape", var)
