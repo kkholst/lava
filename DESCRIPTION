@@ -26,7 +26,7 @@ BugReports: https://github.com/kkholst/lava/issues
 License: Apache License (== 2.0)
 LazyLoad: yes
 Depends:
-	R (>= 4.1)
+	R (>= 3.5.0)
 Imports:
     cli,
     future.apply,
