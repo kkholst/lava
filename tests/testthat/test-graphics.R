@@ -230,6 +230,17 @@ test_that("labels,edgelabels", {
   expect_identical(lab[["y~x"]], "$a$")
   expect_identical(lab[["y~z"]], quote(beta[1]))
   expect_identical(names(edgelabels(e4, y ~ z)), "y~z")
+
+  # several outcomes and predictors: all edges, predictors varying fastest
+  m5 <- lvm(c(y1, y2) ~ x1 + x2)
+  m5 <- edgelabels(m5, c(y1, y2) ~ x1 + x2, col = "red",
+                   value = c("a", "b", "c", "d"))
+  lab <- edgelabels(m5)
+  expect_identical(lab[c("y1~x1", "y1~x2", "y2~x1", "y2~x2")],
+                   setNames(as.expression(c("a", "b", "c", "d")),
+                            c("y1~x1", "y1~x2", "y2~x1", "y2~x2")))
+  expect_true(all(m5$edgerender$futureinfo$col == "red"))
+  expect_length(m5$edgerender$futureinfo$col, 4)
 })
 
 test_that("igraph edge labels", {

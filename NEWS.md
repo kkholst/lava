@@ -19,6 +19,9 @@
   - Fixed: updating the label of an existing edge with `edgelabels` was ignored,
     and the edge names of earlier labels were dropped when an expression label
     was added after character labels.
+  - Fixed: `edgelabels` with several outcomes and several predictors (e.g.
+    `c(y1, y2) ~ x1 + x2`) only set the attributes of some of the edges
+    (`y1~x1`, `y2~x2`) instead of all of them.
 
 # lava 1.11
   - `sim.default` with `mc.cores` (parallel backend) now uses one L'Ecuyer-CMRG

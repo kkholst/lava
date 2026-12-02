@@ -15,8 +15,7 @@
 ##' regression(m) <- c(v,x)~z
 ##' labels(m) <- c(y=expression(psi), z=expression(zeta))
 ##' nodecolor(m,~y+z+x,border=c("white","white","black"),
-##'           labcol="white", lwd=c(1,1,5),
-##'           lty=c(1,2)) <-  c("orange","indianred","lightgreen")
+##'           labcol="white", lwd=c(1,1,5)) <-  c("orange","indianred","lightgreen")
 ##' edgelabels(m,y~z+x, cex=c(2,1.5), col=c("orange","black"),labcol="darkblue",
 ##'            arrowhead=c("tee","dot"),
 ##'            lwd=c(3,1)) <- expression(phi,rho)
@@ -44,35 +43,66 @@
 ##' e <- estimate(m,d)
 ##' plot(e,type="sd")
 ##' }
-##' @param object \code{lvm}-object.
-##' @param value node label/edge label/color. If omitted in the
-##'   non-assignment forms (\code{nodecolor(object, var)},
-##'   \code{edgelabels(object, to)}), the current fill colors/edge labels are
-##'   returned (unless other attributes such as \code{border} are given). The
-##'   edge labels are named by the edges as in regression formulas, e.g.
-##'   \code{"y~x"} for the edge from \code{x} to \code{y}.
-##' @param lab Edge labels (alternative to \code{value}) or a formula
-##'   specifying the edges (as \code{to}).
-##' @param to Formula specifying outcomes and predictors defining relevant
-##' edges.
-##' @param from Character vector of predictors (when \code{to} is a character
+##' @details The edges are specified by a formula as in [regression()], e.g.
+##'   `y ~ x + z` for the edges from `x` and `z` to `y`, or by the arguments
+##'   `to` and `from`. The edge attributes (`value`, `cex`, `lwd`, `lty`,
+##'   `col`, `labcol`, `arrowhead`) are either a single value used for all the
+##'   edges, or one value per edge, e.g. `edgelabels(m, y ~ z + x, value =
+##'   c("a", "b"))` labels the edge from `z` with `"a"` and the edge from `x`
+##'   with `"b"`. With several outcomes and predictors all the edges between
+##'   them are used, with the predictors varying fastest:
+##'   `edgelabels(m, c(y1, y2) ~ x1 + x2, value = c("a", "b", "c", "d"))`
+##'   gives the labels `"a"` (`y1~x1`), `"b"` (`y1~x2`), `"c"` (`y2~x1`) and
+##'   `"d"` (`y2~x2`).
+##'
+##'   The rendering information is used by [plot.lvm()] and [tikz_lvm()].
+##' @return The assignment forms and the non-assignment forms with `value`
+##'   (or other attributes) return the modified object. Otherwise
+##'   `nodecolor` returns the fill colors of the nodes, and `edgelabels` the
+##'   edge labels named by the edges as in regression formulas, e.g. `"y~x"`
+##'   for the edge from `x` to `y`.
+##' @param object `lvm`-object.
+##' @param value Node labels, edge labels or fill colors. If omitted in the
+##'   non-assignment forms (`nodecolor(object, var)`,
+##'   `edgelabels(object, to)`), the current fill colors/edge labels are
+##'   returned (unless other attributes such as `border` are given).
+##' @param lab Edge labels (alternative to `value`), or a formula specifying
+##'   the edges (alternative to `to`), as in `edgelabels(m, y ~ x, value =
+##'   "a")`.
+##' @param to Formula specifying the edges (e.g. `y ~ x + z`), or a character
+##'   vector of outcomes (together with `from`).
+##' @param from Character vector of predictors (when `to` is a character
 ##'   vector of outcomes).
-##' @param \dots Additional arguments (\code{lwd}, \code{cex}, \code{col},
-##' \code{labcol}), \code{border}.
+##' @param cex Size of the edge labels.
+##' @param lwd Line width of the node borders (`nodecolor`) or the edges
+##'   (`edgelabels`).
+##' @param lty Line type of the edges.
+##' @param col Color of the edges.
+##' @param labcol Color of the node labels (`nodecolor`) or edge labels
+##'   (`edgelabels`).
+##' @param arrowhead Arrow head of the edges, e.g. `"closed"`, `"open"`,
+##'   `"tee"`, `"dot"` or `"none"` (see `Rgraphviz::renderGraph`).
+##' @param expr Only used when `lab` is a matrix of labels (as in the
+##'   `lvmfit` method): if TRUE the labels are parsed as expressions.
+##' @param debug If TRUE debugging information is printed.
+##' @param \dots Additional arguments. The assignment forms pass them on to
+##'   the non-assignment forms, e.g. `border`, `labcol`, `shape` and `lwd` for
+##'   `nodecolor<-`, and `cex`, `lwd`, `lty`, `col`, `labcol` and `arrowhead`
+##'   for `edgelabels<-`.
 ##' @param var Formula or character vector specifying the nodes/variables to
-##' alter.
-##' @param border Colors of borders
-##' @param labcol Text label colors
-##' @param shape Shape of node
-##' @param lwd Line width of border
+##'   alter.
+##' @param border Colors of the node borders.
+##' @param shape Shape of the nodes (e.g. `"rectangle"`, `"circle"`,
+##'   `"ellipse"`).
 ##' @usage
 ##' \method{labels}{default}(object, ...) <- value
 ##' \method{edgelabels}{lvm}(object, to, ...) <- value
-##' \method{edgelabels}{lvm}(object, lab=NULL, to=NULL, from=NULL, ..., value)
-##' \method{nodecolor}{default}(object, var=vars(object),
-##' border, labcol, shape, lwd, ...) <- value
-##' \method{nodecolor}{lvm}(object, var=vars(object),
-##' border, labcol, shape, lwd, ..., value)
+##' \method{edgelabels}{lvm}(object, lab = NULL, to = NULL, from = NULL,
+##'   cex = 1.5, lwd = 1, lty = 1, col = "black", labcol = "black",
+##'   arrowhead = "closed", expr = TRUE, debug = FALSE, ..., value)
+##' \method{nodecolor}{default}(object, var = vars(object), ...) <- value
+##' \method{nodecolor}{lvm}(object, var = vars(object),
+##'   border, labcol, shape, lwd, ..., value)
 `labels<-` <- function(object,...,value) UseMethod("labels<-")
 
 ##' @export
@@ -233,8 +263,10 @@ edgenames_to_from <- function(x) {
 
   if (!is.null(lab)) {
     if (!is.null(from) & !is.null(to)) {
-      estr <- paste0("\"",from,"~",to,"\"")
-      estr2 <- paste0(from,"~",to)
+      # All edges from 'from' to 'to' (predictors varying fastest)
+      ft <- expand.grid(from=from, to=to, stringsAsFactors=FALSE)
+      estr <- paste0("\"",ft$from,"~",ft$to,"\"")
+      estr2 <- paste0(ft$from,"~",ft$to)
       if (length(lab)!=length(estr2)) lab <- rep(lab,length(estr2))
       if (length(col)!=length(estr2)) col <- rep(col,length(estr2))
       if (length(cex)!=length(estr2)) cex <- rep(cex,length(estr2))
@@ -348,8 +380,10 @@ edgenames_to_from <- function(x) {
 
   if (!is.null(lab)) {
     if (!is.null(from) & !is.null(to)) {
-      estr <- paste0("\"",from,"~",to,"\"")
-      estr2 <- paste0(from,"~",to)
+      # All edges from 'from' to 'to' (predictors varying fastest)
+      ft <- expand.grid(from=from, to=to, stringsAsFactors=FALSE)
+      estr <- paste0("\"",ft$from,"~",ft$to,"\"")
+      estr2 <- paste0(ft$from,"~",ft$to)
       if (length(lab)!=length(estr2)) lab <- rep(lab,length(estr2))
       if (length(col)!=length(estr2)) col <- rep(col,length(estr2))
       if (length(cex)!=length(estr2)) cex <- rep(cex,length(estr2))
