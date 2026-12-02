@@ -5,7 +5,8 @@
 ##'
 ##' @aliases labels<- labels labels<-.default labels.lvm labels.lvmfit
 ##' @aliases labels.graphNEL edgelabels edgelabels<- edgelabels<-.lvm nodecolor
-##' @aliases nodecolor<- nodecolor<-.default
+##' @aliases nodecolor<- nodecolor<-.default nodecolor.lvm nodecolor.default
+##' @aliases edgelabels.lvm nodecolor<-.lvm
 ##' @author Klaus K. Holst
 ##' @export
 ##' @keywords graphs aplot
@@ -24,6 +25,13 @@
 ##'     plot(m,addstyle=FALSE)
 ##' }
 ##'
+##' # Non-assignment versions (e.g., for use with the pipe operator)
+##' m <- lvm(y ~ x + z)
+##' m <- nodecolor(m, ~ x + z, border = "red", value = "lightblue")
+##' m <- edgelabels(m, y ~ x, col = "blue", value = "a")
+##' nodecolor(m) # fill colors
+##' edgelabels(m)
+##'
 ##' m <- lvm(y~x)
 ##' labels(m) <- list(x="multiple\nlines")
 ##' if (interactive()) {
@@ -37,9 +45,18 @@
 ##' plot(e,type="sd")
 ##' }
 ##' @param object \code{lvm}-object.
-##' @param value node label/edge label/color
+##' @param value node label/edge label/color. If omitted in the
+##'   non-assignment forms (\code{nodecolor(object, var)},
+##'   \code{edgelabels(object, to)}), the current fill colors/edge labels are
+##'   returned (unless other attributes such as \code{border} are given). The
+##'   edge labels are named by the edges as in regression formulas, e.g.
+##'   \code{"y~x"} for the edge from \code{x} to \code{y}.
+##' @param lab Edge labels (alternative to \code{value}) or a formula
+##'   specifying the edges (as \code{to}).
 ##' @param to Formula specifying outcomes and predictors defining relevant
 ##' edges.
+##' @param from Character vector of predictors (when \code{to} is a character
+##'   vector of outcomes).
 ##' @param \dots Additional arguments (\code{lwd}, \code{cex}, \code{col},
 ##' \code{labcol}), \code{border}.
 ##' @param var Formula or character vector specifying the nodes/variables to
@@ -51,8 +68,11 @@
 ##' @usage
 ##' \method{labels}{default}(object, ...) <- value
 ##' \method{edgelabels}{lvm}(object, to, ...) <- value
+##' \method{edgelabels}{lvm}(object, lab=NULL, to=NULL, from=NULL, ..., value)
 ##' \method{nodecolor}{default}(object, var=vars(object),
 ##' border, labcol, shape, lwd, ...) <- value
+##' \method{nodecolor}{lvm}(object, var=vars(object),
+##' border, labcol, shape, lwd, ..., value)
 `labels<-` <- function(object,...,value) UseMethod("labels<-")
 
 ##' @export
@@ -122,7 +142,7 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
         return(object)
     }
     if (missing(type))
-        return(graph::edgeRenderInfo(Graph(object))$label)
+        return(edgenames_to_from(graph::edgeRenderInfo(Graph(object))$label))
 
 
     Afix <- index(object)$A ## Matrix with fixed parameters and ones where parameters are free
@@ -161,6 +181,14 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
     return(object)
 }
 
+# Edges are stored with the names of the graph package, "from~to". The edge
+# labels are returned with the names used in regression formulas, "to~from".
+edgenames_to_from <- function(x) {
+  if (!is.null(names(x)))
+    names(x) <- sub("^([^~]*)~(.*)$", "\\2~\\1", names(x))
+  x
+}
+
 ##' @export
 `edgelabels` <- function(object, ...) UseMethod("edgelabels")
 
@@ -180,7 +208,12 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
 ##' @export
 `edgelabels.graphNEL` <- function(object, lab=NULL, to=NULL, from=NULL, cex=1.5, lwd=1, lty=1, col="black", labcol="black", arrowhead="closed",
                                   expr=TRUE,
-                                  debug=FALSE,...) {
+                                  debug=FALSE, ..., value) {
+  if (inherits(lab, "formula") && is.null(to)) {
+    to <- lab
+    lab <- NULL
+  }
+  if (!missing(value)) lab <- value
   if (is.null(lab)) {
     return(graph::edgeRenderInfo(object)$label)
   }
@@ -285,7 +318,12 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
 `edgelabels.lvm` <- function(object, lab=NULL, to=NULL, from=NULL,
                              cex=1.5, lwd=1, lty=1, col="black",
                              labcol="black", arrowhead="closed",
-                             expr=TRUE, debug=FALSE,...) {
+                             expr=TRUE, debug=FALSE, ..., value) {
+    if (inherits(lab, "formula") && is.null(to)) {
+        to <- lab
+        lab <- NULL
+    }
+    if (!missing(value)) lab <- value
     if (inherits(to,"formula")) {
         yy <- decomp.specials(getoutcome(to))
         from <- all.vars(to[[3]])
@@ -298,7 +336,7 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
             estr <- apply(Expand(from,to),1,function(x) paste0(x,collapse="~"))
             res <- res[estr]
         }
-        return(res)
+        return(edgenames_to_from(res))
     }
 
   M <- object$M
@@ -329,7 +367,7 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
       estr2 <- estr2[estr2.idx]
       if (length(estr2)>0) {
         if (!is.null(lab))
-          object$edgerenderlabel[estr2] <- lab[estr2.idx]
+          object$edgerender$label[estr2] <- lab[estr2.idx]
         if (!is.null(cex))
           object$edgerender$cex[estr2] <- cex[estr2.idx]
         if (!is.null(col))
@@ -345,9 +383,15 @@ edgelabels.lvmfit <- function(object,value,type,pthres,intercept=FALSE,format.fu
       }
       if (length(newstr)>0) {
 
-        if (!is.null(lab))
-          object$edgerender$futureinfo$label[newstr] <-
-            lab[newstr.idx]
+        if (!is.null(lab)) {
+          curlab <- object$edgerender$futureinfo$label
+          if (is.expression(lab) && !is.null(curlab) && !is.expression(curlab)) {
+            # keep the names when coercing existing labels to an expression
+            curlab <- stats::setNames(as.expression(curlab), names(curlab))
+          }
+          curlab[newstr] <- lab[newstr.idx]
+          object$edgerender$futureinfo$label <- curlab
+        }
         if (!is.null(cex))
           object$edgerender$futureinfo$cex[newstr] <-
             cex[newstr.idx]

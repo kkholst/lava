@@ -13,12 +13,19 @@
 \alias{nodecolor}
 \alias{nodecolor<-}
 \alias{nodecolor<-.default}
+\alias{nodecolor.lvm}
+\alias{nodecolor.default}
+\alias{edgelabels.lvm}
+\alias{nodecolor<-.lvm}
 \title{Define labels of graph}
 \usage{
 \method{labels}{default}(object, ...) <- value
 \method{edgelabels}{lvm}(object, to, ...) <- value
+\method{edgelabels}{lvm}(object, lab=NULL, to=NULL, from=NULL, ..., value)
 \method{nodecolor}{default}(object, var=vars(object),
 border, labcol, shape, lwd, ...) <- value
+\method{nodecolor}{lvm}(object, var=vars(object),
+border, labcol, shape, lwd, ..., value)
 }
 \arguments{
 \item{object}{\code{lvm}-object.}
@@ -26,10 +33,21 @@ border, labcol, shape, lwd, ...) <- value
 \item{\dots}{Additional arguments (\code{lwd}, \code{cex}, \code{col},
 \code{labcol}), \code{border}.}
 
-\item{value}{node label/edge label/color}
+\item{value}{node label/edge label/color. If omitted in the
+non-assignment forms (\code{nodecolor(object, var)},
+\code{edgelabels(object, to)}), the current fill colors/edge labels are
+returned (unless other attributes such as \code{border} are given). The
+edge labels are named by the edges as in regression formulas, e.g.
+\code{"y~x"} for the edge from \code{x} to \code{y}.}
+
+\item{lab}{Edge labels (alternative to \code{value}) or a formula
+specifying the edges (as \code{to}).}
 
 \item{to}{Formula specifying outcomes and predictors defining relevant
 edges.}
+
+\item{from}{Character vector of predictors (when \code{to} is a character
+vector of outcomes).}
 
 \item{var}{Formula or character vector specifying the nodes/variables to
 alter.}
@@ -59,6 +77,13 @@ edgelabels(m,c(v,x)~z, labcol="red", cex=0.8,arrowhead="none") <- 2
 if (interactive()) {
     plot(m,addstyle=FALSE)
 }
+
+# Non-assignment versions (e.g., for use with the pipe operator)
+m <- lvm(y ~ x + z)
+m <- nodecolor(m, ~ x + z, border = "red", value = "lightblue")
+m <- edgelabels(m, y ~ x, col = "blue", value = "a")
+nodecolor(m) # fill colors
+edgelabels(m)
 
 m <- lvm(y~x)
 labels(m) <- list(x="multiple\nlines")

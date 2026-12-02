@@ -191,10 +191,58 @@ test_that("images", {
 })
 
 test_that("labels,edgelabels", {
-  skip_on_cran()
+  m <- lvm(y ~ x + z)
 
-  ## TODO
-  expect_true(TRUE)
+  # nodecolor: assignment and non-assignment forms are equivalent
+  m1 <- m
+  nodecolor(m1, ~ x + z, border = "red", shape = "circle") <- "lightblue"
+  m2 <- nodecolor(m, ~ x + z, border = "red", shape = "circle",
+                  value = "lightblue")
+  expect_identical(m1$noderender, m2$noderender)
+  expect_equal(nodecolor(m2, "x"), c(x = "lightblue"))
+  expect_equal(nodecolor(m2), c(x = "lightblue", z = "lightblue"))
+  expect_null(nodecolor(m))
+  # attributes can be set without changing the fill color
+  m3 <- nodecolor(m2, "x", labcol = "blue")
+  expect_equal(m3$noderender$textCol, c(x = "blue"))
+  expect_equal(nodecolor(m3), nodecolor(m2))
+  # zero-length value is a no-op in the assignment form
+  m4 <- m
+  nodecolor(m4, "x") <- NULL
+  expect_identical(m4, m)
+
+  # edgelabels: assignment and non-assignment forms are equivalent
+  e1 <- m
+  edgelabels(e1, y ~ x, col = "blue") <- "$a$"
+  e2 <- edgelabels(m, y ~ x, col = "blue", value = "$a$")
+  e3 <- edgelabels(m, to = "y", from = "x", col = "blue", value = "$a$")
+  expect_identical(e1$edgerender, e2$edgerender)
+  expect_identical(e2$edgerender, e3$edgerender)
+  # labels are named as in regression formulas ("to~from")
+  expect_identical(names(edgelabels(e2, y ~ x)), "y~x")
+  expect_identical(edgelabels(e2, y ~ x)[["y~x"]], "$a$")
+  expect_equal(e2$edgerender$futureinfo$col[["x~y"]], "blue")
+
+  # names are kept when mixing character and expression labels
+  e4 <- edgelabels(e2, y ~ z, value = expression(beta[1]))
+  lab <- edgelabels(e4)
+  expect_true(all(c("y~x", "y~z") %in% names(lab)))
+  expect_identical(lab[["y~x"]], "$a$")
+  expect_identical(lab[["y~z"]], quote(beta[1]))
+  expect_identical(names(edgelabels(e4, y ~ z)), "y~z")
+})
+
+test_that("igraph edge labels", {
+  skip_if_not_installed("igraph")
+  m <- lvm(y ~ x + z, z ~ x)
+  # labels set in a different order than the edges of the graph
+  m <- edgelabels(m, y ~ z, value = "b")
+  m <- edgelabels(m, z ~ x, value = "c")
+  m <- edgelabels(m, y ~ x, value = "a")
+  g <- igraph.lvm(m)
+  el <- igraph::as_edgelist(g)
+  lab <- setNames(unlist(igraph::E(g)$label), paste0(el[, 2], "~", el[, 1]))
+  expect_equal(lab[c("y~x", "y~z", "z~x")], c("y~x" = "a", "y~z" = "b", "z~x" = "c"))
 })
 
 test_that("colorbar", {
