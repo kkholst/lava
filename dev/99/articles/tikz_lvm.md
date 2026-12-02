@@ -15,6 +15,16 @@ optionally which column) each variable is placed in. The code can be
 included in a LaTeX document, or compiled directly to an SVG or PDF
 figure.
 
+``` r
+
+m <- lvm(c("Alive", "Illness", "Death")) |>
+  regression(Illness ~ Alive) |>
+  regression(Death ~ Illness + Alive)
+tikz_lvm(m, rows = 2, file="illnessdeath.svg")
+```
+
+![](tikz_lvm_files/figure-html/illnessdeath.svg)
+
 ## A multistate model
 
 As an example we consider a multistate model for a clinical trial, where
