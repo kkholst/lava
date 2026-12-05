@@ -49,8 +49,7 @@
 ##'   `col`, `labcol`, `arrowhead`) are either a single value used for all the
 ##'   edges, or one value per edge, e.g. `edgelabels(m, y ~ z + x, value =
 ##'   c("a", "b"))` labels the edge from `z` with `"a"` and the edge from `x`
-##'   with `"b"`. With several outcomes and predictors all the edges between
-##'   them are used, with the predictors varying fastest:
+##'   with `"b"`.
 ##'   `edgelabels(m, c(y1, y2) ~ x1 + x2, value = c("a", "b", "c", "d"))`
 ##'   gives the labels `"a"` (`y1~x1`), `"b"` (`y1~x2`), `"c"` (`y2~x1`) and
 ##'   `"d"` (`y2~x2`).
@@ -263,7 +262,7 @@ edgenames_to_from <- function(x) {
 
   if (!is.null(lab)) {
     if (!is.null(from) & !is.null(to)) {
-      # All edges from 'from' to 'to' (predictors varying fastest)
+      # All edges from 'from' to 'to'
       ft <- expand.grid(from=from, to=to, stringsAsFactors=FALSE)
       estr <- paste0("\"",ft$from,"~",ft$to,"\"")
       estr2 <- paste0(ft$from,"~",ft$to)
@@ -380,7 +379,7 @@ edgenames_to_from <- function(x) {
 
   if (!is.null(lab)) {
     if (!is.null(from) & !is.null(to)) {
-      # All edges from 'from' to 'to' (predictors varying fastest)
+      # All edges from 'from' to 'to'
       ft <- expand.grid(from=from, to=to, stringsAsFactors=FALSE)
       estr <- paste0("\"",ft$from,"~",ft$to,"\"")
       estr2 <- paste0(ft$from,"~",ft$to)

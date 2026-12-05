@@ -94,8 +94,7 @@ The edges are specified by a formula as in \code{\link[=regression]{regression()
 \code{to} and \code{from}. The edge attributes (\code{value}, \code{cex}, \code{lwd}, \code{lty},
 \code{col}, \code{labcol}, \code{arrowhead}) are either a single value used for all the
 edges, or one value per edge, e.g. \code{edgelabels(m, y ~ z + x, value = c("a", "b"))} labels the edge from \code{z} with \code{"a"} and the edge from \code{x}
-with \code{"b"}. With several outcomes and predictors all the edges between
-them are used, with the predictors varying fastest:
+with \code{"b"}.
 \code{edgelabels(m, c(y1, y2) ~ x1 + x2, value = c("a", "b", "c", "d"))}
 gives the labels \code{"a"} (\code{y1~x1}), \code{"b"} (\code{y1~x2}), \code{"c"} (\code{y2~x1}) and
 \code{"d"} (\code{y2~x2}).
