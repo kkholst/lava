@@ -6,6 +6,7 @@
 <url><loc>https://kkholst.github.io/lava/articles/influencefunction.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/articles/nonlinear.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/articles/partialcorrelation.html</loc></url>
+<url><loc>https://kkholst.github.io/lava/articles/tikz_lvm.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/authors.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/index.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/news/index.html</loc></url>
@@ -90,6 +91,7 @@
 <url><loc>https://kkholst.github.io/lava/reference/lava.options.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/lvm.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/makemissing.html</loc></url>
+<url><loc>https://kkholst.github.io/lava/reference/mat2lvm.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/measurement_error.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/merge.estimate.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/missingdata.html</loc></url>
@@ -135,6 +137,7 @@
 <url><loc>https://kkholst.github.io/lava/reference/subset.lvm.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/summary.estimate.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/summary.sim.html</loc></url>
+<url><loc>https://kkholst.github.io/lava/reference/tikz_lvm.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/timedep.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/toformula.html</loc></url>
 <url><loc>https://kkholst.github.io/lava/reference/tr.html</loc></url>

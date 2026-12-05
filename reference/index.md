@@ -173,6 +173,8 @@ Functions for working with Influence Functions
   Plot regression lines
 - [`spaghetti()`](https://kkholst.github.io/lava/reference/spaghetti.md)
   : Spaghetti plot
+- [`tikz_lvm()`](https://kkholst.github.io/lava/reference/tikz_lvm.md) :
+  TikZ diagram of a lava model
 
 ## Matrix functions and linear algebra utilities
 
@@ -362,7 +364,9 @@ Functions for working with Influence Functions
   internal use
 - [`` `labels<-`( ``*`<default>`*`)`](https://kkholst.github.io/lava/reference/labels-set.md)
   [`` `edgelabels<-`( ``*`<lvm>`*`)`](https://kkholst.github.io/lava/reference/labels-set.md)
+  [`edgelabels(`*`<lvm>`*`)`](https://kkholst.github.io/lava/reference/labels-set.md)
   [`` `nodecolor<-`( ``*`<default>`*`)`](https://kkholst.github.io/lava/reference/labels-set.md)
+  [`nodecolor(`*`<lvm>`*`)`](https://kkholst.github.io/lava/reference/labels-set.md)
   : Define labels of graph
 - [`vars()`](https://kkholst.github.io/lava/reference/vars.md)
   [`endogenous()`](https://kkholst.github.io/lava/reference/vars.md)
@@ -384,6 +388,8 @@ Functions for working with Influence Functions
   Initialize new latent variable model
 - [`makemissing()`](https://kkholst.github.io/lava/reference/makemissing.md)
   : Create random missing data
+- [`mat2lvm()`](https://kkholst.github.io/lava/reference/mat2lvm.md) :
+  Create a lava model from an adjacency matrix
 - [`subset(`*`<lvm>`*`)`](https://kkholst.github.io/lava/reference/subset.lvm.md)
   : Extract subset of latent variable model
 - [`` `ordinal<-`() ``](https://kkholst.github.io/lava/reference/ordinal-set.md)
