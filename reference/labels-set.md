@@ -121,9 +121,7 @@ arguments `to` and `from`. The edge attributes (`value`, `cex`, `lwd`,
 `lty`, `col`, `labcol`, `arrowhead`) are either a single value used for
 all the edges, or one value per edge, e.g.
 `edgelabels(m, y ~ z + x, value = c("a", "b"))` labels the edge from `z`
-with `"a"` and the edge from `x` with `"b"`. With several outcomes and
-predictors all the edges between them are used, with the predictors
-varying fastest:
+with `"a"` and the edge from `x` with `"b"`.
 `edgelabels(m, c(y1, y2) ~ x1 + x2, value = c("a", "b", "c", "d"))`
 gives the labels `"a"` (`y1~x1`), `"b"` (`y1~x2`), `"c"` (`y2~x1`) and
 `"d"` (`y2~x2`).

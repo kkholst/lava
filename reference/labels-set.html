@@ -162,8 +162,7 @@ for the edge from <code>x</code> to <code>y</code>.</p>
 <code>to</code> and <code>from</code>. The edge attributes (<code>value</code>, <code>cex</code>, <code>lwd</code>, <code>lty</code>,
 <code>col</code>, <code>labcol</code>, <code>arrowhead</code>) are either a single value used for all the
 edges, or one value per edge, e.g. <code>edgelabels(m, y ~ z + x, value = c("a", "b"))</code> labels the edge from <code>z</code> with <code>"a"</code> and the edge from <code>x</code>
-with <code>"b"</code>. With several outcomes and predictors all the edges between
-them are used, with the predictors varying fastest:
+with <code>"b"</code>.
 <code>edgelabels(m, c(y1, y2) ~ x1 + x2, value = c("a", "b", "c", "d"))</code>
 gives the labels <code>"a"</code> (<code>y1~x1</code>), <code>"b"</code> (<code>y1~x2</code>), <code>"c"</code> (<code>y2~x1</code>) and
 <code>"d"</code> (<code>y2~x2</code>).</p>
