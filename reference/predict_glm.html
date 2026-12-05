@@ -19,7 +19,7 @@ with respect to the coefficients."><meta property="og:image" content="https://kk
 
     <a class="navbar-brand me-2" href="../index.html">lava</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,14 +85,14 @@ with respect to the coefficients.</p>
 
 
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Optional data frame for computing the model matrix and
-response. If missing, the original model matrix from the fitted
-object is used.</p></dd>
+<dd><p>Optional data frame for computing the model matrix. If
+missing, the original model matrix from the fitted object is used.</p></dd>
 
 
 <dt id="arg-offset">offset<a class="anchor" aria-label="anchor" href="#arg-offset"></a></dt>
-<dd><p>Optional offset vector. If <code>NULL</code> (default), the
-offset stored in the fitted model (<code>x$offset</code>) is used.</p></dd>
+<dd><p>Optional offset vector. If <code>NULL</code> (default), offsets from
+the model formula and call are evaluated in <code>data</code>; if <code>data</code> is
+missing, the offset stored in the fitted model (<code>x$offset</code>) is used.</p></dd>
 
 
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>

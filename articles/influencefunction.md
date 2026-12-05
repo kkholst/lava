@@ -1305,7 +1305,7 @@ example consider the `logit` function
 lava::logit
 #> function (p) 
 #> log(p) - log1p(-p)
-#> <bytecode: 0x62a3c2f0a2f8>
+#> <bytecode: 0x5f021ee59d08>
 #> <environment: namespace:lava>
 logit(b)
 #>   Estimate Std.Err   2.5% 97.5% P-value
@@ -1923,7 +1923,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] survival_3.8-13 lava_1.11      
+#> [1] survival_3.8-13 lava_1.11.9000 
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] Matrix_1.7-6           future.apply_1.21.0    jsonlite_2.0.0        
