@@ -268,6 +268,37 @@
 </div>
 </div>
 <p>An empty edge label (<code>value = ""</code>) removes the label of an edge.</p>
+</section><section class="section level2"><h2 id="a-structural-equation-model-example">A structural equation model example<a class="anchor" aria-label="anchor" href="#a-structural-equation-model-example"></a>
+</h2>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/lvm.html">lvm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">y1</span>,<span class="va">y2</span>,<span class="va">y3</span><span class="op">)</span><span class="op">~</span><span class="va">u1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">z1</span>,<span class="va">z2</span>,<span class="va">z3</span><span class="op">)</span><span class="op">~</span><span class="va">u2</span>, <span class="va">u2</span> <span class="op">~</span> <span class="va">u1</span> <span class="op">+</span> <span class="va">x</span>, <span class="va">u1</span> <span class="op">~</span> <span class="va">x</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/labels-set.html">nodecolor</a></span><span class="op">(</span><span class="op">~</span><span class="va">y1</span><span class="op">+</span><span class="va">y2</span><span class="op">+</span><span class="va">y3</span>, value<span class="op">=</span><span class="st">"orange"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/labels-set.html">nodecolor</a></span><span class="op">(</span><span class="op">~</span><span class="va">z1</span><span class="op">+</span><span class="va">z2</span><span class="op">+</span><span class="va">z3</span>, value<span class="op">=</span><span class="st">"navajowhite1"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/labels-set.html">nodecolor</a></span><span class="op">(</span><span class="op">~</span><span class="va">u1</span><span class="op">+</span><span class="va">u2</span>, value<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lightblue"</span>, <span class="st">"lavender"</span><span class="op">)</span>, shape<span class="op">=</span><span class="st">"ellipse"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/labels-set.html">nodecolor</a></span><span class="op">(</span><span class="op">~</span><span class="va">x</span>, value<span class="op">=</span><span class="st">"palegreen3"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/labels-set.html">labels</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>y1<span class="op">=</span><span class="st">"$y_1$"</span>, y2<span class="op">=</span><span class="st">"$y_2$"</span>, y3<span class="op">=</span><span class="st">"$y_3$"</span>,</span>
+<span>              z1<span class="op">=</span><span class="st">"$z_1$"</span>, z2<span class="op">=</span><span class="st">"$z_2$"</span>, z3<span class="op">=</span><span class="st">"$z_3$"</span>,</span>
+<span>              u1<span class="op">=</span><span class="st">"$\\eta_1$"</span>, u2<span class="op">=</span><span class="st">"$\\eta_2$"</span>, x<span class="op">=</span><span class="st">"$x$"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Fixed positions of nodes</span></span>
+<span><span class="va">rows</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>y1<span class="op">=</span><span class="fl">1</span>, y2<span class="op">=</span><span class="fl">1</span>, y3<span class="op">=</span><span class="fl">1</span>, z1<span class="op">=</span><span class="fl">1</span>, z2<span class="op">=</span><span class="fl">1</span>, z3<span class="op">=</span><span class="fl">1</span>,</span>
+<span>          u1<span class="op">=</span><span class="fl">2</span>, u2<span class="op">=</span><span class="fl">2</span>, x<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>y1<span class="op">=</span><span class="fl">1</span>, y2<span class="op">=</span><span class="fl">2</span>, y3<span class="op">=</span><span class="fl">3</span>, z1<span class="op">=</span><span class="fl">4</span>, z2<span class="op">=</span><span class="fl">5</span>, z3<span class="op">=</span><span class="fl">6</span>,</span>
+<span>          u1<span class="op">=</span><span class="fl">2</span>, u2<span class="op">=</span><span class="fl">5</span>, x<span class="op">=</span><span class="fl">3.5</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/tikz_lvm.html">tikz_lvm</a></span><span class="op">(</span><span class="va">m</span>, rows <span class="op">=</span> <span class="va">rows</span>, cols <span class="op">=</span> <span class="va">cols</span>,</span>
+<span>         text.size <span class="op">=</span> <span class="st">"Large"</span>, xsep <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>         file <span class="op">=</span> <span class="st">"sem.svg"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><img src="tikz_lvm_files/figure-html/sem.svg"></p>
+</figure>
+</div>
+</div>
+</div>
 </section><section class="section level2"><h2 id="output">Output<a class="anchor" aria-label="anchor" href="#output"></a>
 </h2>
 <p>The format of the output is given by the extension of <code>file</code>:</p>
@@ -280,10 +311,10 @@
 </ul>
 <p>The figures also require the LaTeX packages <code>standalone</code> and <code>pgf</code> (TikZ), which are included in most LaTeX distributions. With TinyTeX they can be installed with <code>tinytex::tlmgr_install(c("standalone", "pgf"))</code>.</p>
 <p>With <code>standalone = TRUE</code> the code is a complete LaTeX document that can be compiled on its own. Otherwise the code can be included in a LaTeX document that loads the TikZ libraries listed in the first line of the code:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>{<span class="ex">tikz</span>}</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\usetikzlibrary</span>{arrows.meta, shapes.geometric}</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>...</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">\input</span>{msm.tex}</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>{<span class="ex">tikz</span>}</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\usetikzlibrary</span>{arrows.meta, shapes.geometric}</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">\input</span>{msm.tex}</span></code></pre></div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
