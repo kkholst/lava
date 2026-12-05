@@ -6,7 +6,14 @@ Predictions at a single visit from an mmrm model
 
 ``` r
 # S3 method for class 'estimate.mmrm'
-predict(object, newdata = NULL, time = NULL, p = coef(object), ...)
+predict(
+  object,
+  newdata = NULL,
+  time = NULL,
+  p = coef(object),
+  data = NULL,
+  ...
+)
 ```
 
 ## Arguments
@@ -31,6 +38,12 @@ predict(object, newdata = NULL, time = NULL, p = coef(object), ...)
   (numeric) parameter vector on the scale of `coef(object)`: mean
   parameters followed by the upper-triangular elements (column-major,
   including the diagonal) of the covariance matrix of each group.
+
+- data:
+
+  (data.frame) alias for `newdata`, provided for compatibility with
+  [`expectation()`](https://kkholst.github.io/lava/reference/expectation.md).
+  Supply either `newdata` or `data`, not both.
 
 - ...:
 

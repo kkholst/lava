@@ -3,10 +3,8 @@
 ## lava (development version)
 
 - New function `tikz_lvm` creating TikZ code (or an svg/pdf figure) of
-  the graph of an `lvm` model, with the variables placed from left to
-  right in the order of `vars(m)` (e.g., multistate models). Labels,
-  `nodecolor` and `edgelabels` are used for the rendering. See the new
-  vignette “Drawing lava models with TikZ”.
+  the graph of an `lvm` model. See the new vignette “Drawing lava models
+  with TikZ”.
 - New function `mat2lvm` creating an `lvm` model from an adjacency
   matrix.
 - `nodecolor` is now also available as a standard (non-assignment)
@@ -15,17 +13,18 @@
 - `edgelabels(m, y ~ x, value="a")` sets edge labels without the
   assignment form (`value` is an alias for `lab`, and a formula can be
   given as the second argument).
-- `edgelabels(m)` now returns the labels named by the edges as in
-  regression formulas and `coef`, i.e. `"y~x"` for the edge from `x` to
-  `y` (previously `"x~y"`).
-- Fixed: edge labels were assigned to the wrong edges in `igraph.lvm`
-  when they were not set in the order of the edges of the graph.
-- Fixed: updating the label of an existing edge with `edgelabels` was
-  ignored, and the edge names of earlier labels were dropped when an
-  expression label was added after character labels.
-- Fixed: `edgelabels` with several outcomes and several predictors (e.g.
-  `c(y1, y2) ~ x1 + x2`) only set the attributes of some of the edges
-  (`y1~x1`, `y2~x2`) instead of all of them.
+- `predict_glm`, `score.glm` and `score.lm` now build the design matrix
+  of the supplied `data` using the terms object, factor levels
+  (`xlevels`) and contrasts of the fitted model, as
+  [`stats::predict.lm`](https://rdrr.io/r/stats/predict.lm.html) does.
+  Score methods omit rows with missing model variables, matching the
+  fitted model.
+- `predict.estimate.glm` and `predict.estimate.mmrm` now accept both
+  `newdata` (standard
+  [`predict()`](https://rdrr.io/r/stats/predict.html) convention) and
+  `data` (required by
+  [`expectation()`](https://kkholst.github.io/lava/reference/expectation.md))
+  as aliases.
 
 ## lava 1.11
 

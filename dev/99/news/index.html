@@ -40,17 +40,16 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="lava-development-version">lava (development version)<a class="anchor" aria-label="anchor" href="#lava-development-version"></a></h2>
-<ul><li>New function <code>tikz_lvm</code> creating TikZ code (or an svg/pdf figure) of the graph of an <code>lvm</code> model, with the variables placed from left to right in the order of <code>vars(m)</code> (e.g., multistate models). Labels, <code>nodecolor</code> and <code>edgelabels</code> are used for the rendering. See the new vignette “Drawing lava models with TikZ”.</li>
+<ul><li>New function <code>tikz_lvm</code> creating TikZ code (or an svg/pdf figure) of the graph of an <code>lvm</code> model. See the new vignette “Drawing lava models with TikZ”.</li>
 <li>New function <code>mat2lvm</code> creating an <code>lvm</code> model from an adjacency matrix.</li>
 <li>
 <code>nodecolor</code> is now also available as a standard (non-assignment) function, <code>nodecolor(m, "x", border="red", value="lightblue")</code>. Without <code>value</code> (and other attributes) the fill colors are returned.</li>
 <li>
 <code>edgelabels(m, y ~ x, value="a")</code> sets edge labels without the assignment form (<code>value</code> is an alias for <code>lab</code>, and a formula can be given as the second argument).</li>
 <li>
-<code>edgelabels(m)</code> now returns the labels named by the edges as in regression formulas and <code>coef</code>, i.e. <code>"y~x"</code> for the edge from <code>x</code> to <code>y</code> (previously <code>"x~y"</code>).</li>
-<li>Fixed: edge labels were assigned to the wrong edges in <code>igraph.lvm</code> when they were not set in the order of the edges of the graph.</li>
-<li>Fixed: updating the label of an existing edge with <code>edgelabels</code> was ignored, and the edge names of earlier labels were dropped when an expression label was added after character labels.</li>
-<li>Fixed: <code>edgelabels</code> with several outcomes and several predictors (e.g. <code>c(y1, y2) ~ x1 + x2</code>) only set the attributes of some of the edges (<code>y1~x1</code>, <code>y2~x2</code>) instead of all of them.</li>
+<code>predict_glm</code>, <code>score.glm</code> and <code>score.lm</code> now build the design matrix of the supplied <code>data</code> using the terms object, factor levels (<code>xlevels</code>) and contrasts of the fitted model, as <code><a href="https://rdrr.io/r/stats/predict.lm.html" class="external-link">stats::predict.lm</a></code> does. Score methods omit rows with missing model variables, matching the fitted model.</li>
+<li>
+<code>predict.estimate.glm</code> and <code>predict.estimate.mmrm</code> now accept both <code>newdata</code> (standard <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> convention) and <code>data</code> (required by <code><a href="../reference/expectation.html">expectation()</a></code>) as aliases.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.11" id="lava-111">lava 1.11<a class="anchor" aria-label="anchor" href="#lava-111"></a></h2><p class="text-muted">CRAN release: 2026-11-12</p>
