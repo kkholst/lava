@@ -1,11 +1,11 @@
-# lava 1.11.1
-  - `predict_glm`, `score.glm` and `score.lm` now build the design matrix of
-    the supplied `data` using the terms object, factor levels (`xlevels`) and
+# development
+  - `predict_glm`, `score.glm` and `score.lm` now build the design matrix of the
+    supplied `data` using the terms object, factor levels (`xlevels`) and
     contrasts of the fitted model, as `stats::predict.lm` does. Score methods
     omit rows with missing model variables, matching the fitted model.
-  - `predict.estimate.glm` and `predict.estimate.mmrm` now accept both
-    `newdata` (standard `predict()` convention) and `data` (required by
-    `expectation()`) as aliases.
+  - `predict.estimate.glm` and `predict.estimate.mmrm` now accept both `newdata`
+    (standard `predict()` convention) and `data` (required by `expectation()`)
+    as aliases.
 
 # lava 1.11
   - `sim.default` with `mc.cores` (parallel backend) now uses one L'Ecuyer-CMRG
