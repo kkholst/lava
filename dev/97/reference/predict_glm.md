@@ -35,13 +35,14 @@ predict_glm(
 
 - data:
 
-  Optional data frame for computing the model matrix and response. If
-  missing, the original model matrix from the fitted object is used.
+  Optional data frame for computing the model matrix. If missing, the
+  original model matrix from the fitted object is used.
 
 - offset:
 
-  Optional offset vector. If `NULL` (default), the offset stored in the
-  fitted model (`x$offset`) is used.
+  Optional offset vector. If `NULL` (default), offsets from the model
+  formula and call are evaluated in `data`; if `data` is missing, the
+  offset stored in the fitted model (`x$offset`) is used.
 
 - type:
 
