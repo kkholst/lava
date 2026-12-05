@@ -13,45 +13,101 @@
 \alias{nodecolor}
 \alias{nodecolor<-}
 \alias{nodecolor<-.default}
+\alias{nodecolor.lvm}
+\alias{nodecolor.default}
+\alias{edgelabels.lvm}
+\alias{nodecolor<-.lvm}
 \title{Define labels of graph}
 \usage{
 \method{labels}{default}(object, ...) <- value
 \method{edgelabels}{lvm}(object, to, ...) <- value
-\method{nodecolor}{default}(object, var=vars(object),
-border, labcol, shape, lwd, ...) <- value
+\method{edgelabels}{lvm}(object, lab = NULL, to = NULL, from = NULL,
+  cex = 1.5, lwd = 1, lty = 1, col = "black", labcol = "black",
+  arrowhead = "closed", expr = TRUE, debug = FALSE, ..., value)
+\method{nodecolor}{default}(object, var = vars(object), ...) <- value
+\method{nodecolor}{lvm}(object, var = vars(object),
+  border, labcol, shape, lwd, ..., value)
 }
 \arguments{
 \item{object}{\code{lvm}-object.}
 
-\item{\dots}{Additional arguments (\code{lwd}, \code{cex}, \code{col},
-\code{labcol}), \code{border}.}
+\item{\dots}{Additional arguments. The assignment forms pass them on to
+the non-assignment forms, e.g. \code{border}, \code{labcol}, \code{shape} and \code{lwd} for
+\verb{nodecolor<-}, and \code{cex}, \code{lwd}, \code{lty}, \code{col}, \code{labcol} and \code{arrowhead}
+for \verb{edgelabels<-}.}
 
-\item{value}{node label/edge label/color}
+\item{value}{Node labels, edge labels or fill colors. If omitted in the
+non-assignment forms (\code{nodecolor(object, var)},
+\code{edgelabels(object, to)}), the current fill colors/edge labels are
+returned (unless other attributes such as \code{border} are given).}
 
-\item{to}{Formula specifying outcomes and predictors defining relevant
-edges.}
+\item{lab}{Edge labels (alternative to \code{value}), or a formula specifying
+the edges (alternative to \code{to}), as in \code{edgelabels(m, y ~ x, value = "a")}.}
+
+\item{to}{Formula specifying the edges (e.g. \code{y ~ x + z}), or a character
+vector of outcomes (together with \code{from}).}
+
+\item{from}{Character vector of predictors (when \code{to} is a character
+vector of outcomes).}
+
+\item{cex}{Size of the edge labels.}
+
+\item{lwd}{Line width of the node borders (\code{nodecolor}) or the edges
+(\code{edgelabels}).}
+
+\item{lty}{Line type of the edges.}
+
+\item{col}{Color of the edges.}
+
+\item{labcol}{Color of the node labels (\code{nodecolor}) or edge labels
+(\code{edgelabels}).}
+
+\item{arrowhead}{Arrow head of the edges, e.g. \code{"closed"}, \code{"open"},
+\code{"tee"}, \code{"dot"} or \code{"none"} (see \code{Rgraphviz::renderGraph}).}
+
+\item{expr}{Only used when \code{lab} is a matrix of labels (as in the
+\code{lvmfit} method): if TRUE the labels are parsed as expressions.}
+
+\item{debug}{If TRUE debugging information is printed.}
 
 \item{var}{Formula or character vector specifying the nodes/variables to
 alter.}
 
-\item{border}{Colors of borders}
+\item{border}{Colors of the node borders.}
 
-\item{labcol}{Text label colors}
-
-\item{shape}{Shape of node}
-
-\item{lwd}{Line width of border}
+\item{shape}{Shape of the nodes (e.g. \code{"rectangle"}, \code{"circle"},
+\code{"ellipse"}).}
+}
+\value{
+The assignment forms and the non-assignment forms with \code{value}
+(or other attributes) return the modified object. Otherwise
+\code{nodecolor} returns the fill colors of the nodes, and \code{edgelabels} the
+edge labels named by the edges as in regression formulas, e.g. \code{"y~x"}
+for the edge from \code{x} to \code{y}.
 }
 \description{
 Alters labels of nodes and edges in the graph of a latent variable model
+}
+\details{
+The edges are specified by a formula as in \code{\link[=regression]{regression()}}, e.g.
+\code{y ~ x + z} for the edges from \code{x} and \code{z} to \code{y}, or by the arguments
+\code{to} and \code{from}. The edge attributes (\code{value}, \code{cex}, \code{lwd}, \code{lty},
+\code{col}, \code{labcol}, \code{arrowhead}) are either a single value used for all the
+edges, or one value per edge, e.g. \code{edgelabels(m, y ~ z + x, value = c("a", "b"))} labels the edge from \code{z} with \code{"a"} and the edge from \code{x}
+with \code{"b"}. With several outcomes and predictors all the edges between
+them are used, with the predictors varying fastest:
+\code{edgelabels(m, c(y1, y2) ~ x1 + x2, value = c("a", "b", "c", "d"))}
+gives the labels \code{"a"} (\code{y1~x1}), \code{"b"} (\code{y1~x2}), \code{"c"} (\code{y2~x1}) and
+\code{"d"} (\code{y2~x2}).
+
+The rendering information is used by \code{\link[=plot.lvm]{plot.lvm()}} and \code{\link[=tikz_lvm]{tikz_lvm()}}.
 }
 \examples{
 m <- lvm(c(y,v)~x+z)
 regression(m) <- c(v,x)~z
 labels(m) <- c(y=expression(psi), z=expression(zeta))
 nodecolor(m,~y+z+x,border=c("white","white","black"),
-          labcol="white", lwd=c(1,1,5),
-          lty=c(1,2)) <-  c("orange","indianred","lightgreen")
+          labcol="white", lwd=c(1,1,5)) <-  c("orange","indianred","lightgreen")
 edgelabels(m,y~z+x, cex=c(2,1.5), col=c("orange","black"),labcol="darkblue",
            arrowhead=c("tee","dot"),
            lwd=c(3,1)) <- expression(phi,rho)
@@ -59,6 +115,13 @@ edgelabels(m,c(v,x)~z, labcol="red", cex=0.8,arrowhead="none") <- 2
 if (interactive()) {
     plot(m,addstyle=FALSE)
 }
+
+# Non-assignment versions (e.g., for use with the pipe operator)
+m <- lvm(y ~ x + z)
+m <- nodecolor(m, ~ x + z, border = "red", value = "lightblue")
+m <- edgelabels(m, y ~ x, col = "blue", value = "a")
+nodecolor(m) # fill colors
+edgelabels(m)
 
 m <- lvm(y~x)
 labels(m) <- list(x="multiple\nlines")

@@ -1,4 +1,14 @@
-# development
+# lava (development version)
+  - New function `tikz_lvm` creating TikZ code (or an svg/pdf figure) of the
+    graph of an `lvm` model. See the new vignette "Drawing lava
+    models with TikZ".
+  - New function `mat2lvm` creating an `lvm` model from an adjacency matrix.
+  - `nodecolor` is now also available as a standard (non-assignment) function,
+    `nodecolor(m, "x", border="red", value="lightblue")`. Without `value` (and
+    other attributes) the fill colors are returned.
+  - `edgelabels(m, y ~ x, value="a")` sets edge labels without the assignment
+    form (`value` is an alias for `lab`, and a formula can be given as the
+    second argument).
   - `predict_glm`, `score.glm` and `score.lm` now build the design matrix of the
     supplied `data` using the terms object, factor levels (`xlevels`) and
     contrasts of the fitted model, as `stats::predict.lm` does. Score methods

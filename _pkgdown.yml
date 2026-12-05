@@ -124,6 +124,7 @@ reference:
   - plot_region
   - spaghetti
   - surface
+  - tikz_lvm
 
 - title: "Matrix functions and linear algebra utilities"
   contents:
@@ -216,6 +217,7 @@ reference:
   - lvm
   - makemissing
   - manifest
+  - mat2lvm
   - measurement
   - multigroup
   - nodecolor

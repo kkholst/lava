@@ -322,10 +322,10 @@ igraph.lvm <- function(x,layout=igraph::layout.kamada.kawai,...) {
   }
   igraph::E(g)$label <- as.list(rep("",length(igraph::E(g))))
   oE <- edgelabels(x)
-  for (i in seq_along(igraph::E(g))) {
-    st <- as.character(oE[i])
-    if (length(st)>0)
-      igraph::E(g)$label[[i]] <- st
+  el <- igraph::as_edgelist(g, names = TRUE)
+  ename <- paste0(el[, 2], "~", el[, 1])
+  for (i in which(ename %in% names(oE))) {
+    igraph::E(g)$label[[i]] <- as.character(oE[ename[i]])
   }
   g$layout <- layout(g)
   return(g)
