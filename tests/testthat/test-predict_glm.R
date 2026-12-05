@@ -180,3 +180,21 @@ test_that("score.glm/score.lm with 'data' use the design matrix of the fit", {
   m2 <- glm(y ~ poly(x, 2), data = dsub)
   expect_equal(score.glm(m2, data = dsub), score.glm(m2))
 })
+
+test_that("score.glm/score.lm omit incomplete rows in supplied data", {
+
+  set.seed(1)
+  dd <- data.frame(x = rnorm(50))
+  dd$y <- rpois(50, exp(0.5 + 0.3 * dd$x))
+  dd$x[3] <- NA_real_
+
+  m <- glm(y ~ x, data = dd, family = poisson())
+  expect_equal(score.glm(m, data = dd), score.glm(m))
+  expect_equal(NROW(score.glm(m, data = dd, indiv = TRUE)),
+               sum(complete.cases(dd[c("y", "x")])))
+
+  ml <- lm(y ~ x, data = dd)
+  expect_equal(score.lm(ml, data = dd), score.lm(ml))
+  expect_equal(NROW(score.lm(ml, data = dd, indiv = TRUE)),
+               sum(complete.cases(dd[c("y", "x")])))
+})

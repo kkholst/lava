@@ -148,9 +148,10 @@ GLMscore <- function(x,p,data,indiv=TRUE,logLik=FALSE,...) {
 
 .glm_design <- function(x, data, response = FALSE) {
   tt <- stats::terms(x)
+  na_action <- if (response) stats::na.omit else stats::na.pass
   mf <- stats::model.frame(if (response) tt else stats::delete.response(tt),
                            data,
-                           na.action = stats::na.pass,
+                           na.action = na_action,
                            xlev = x$xlevels)
   X <- stats::model.matrix(stats::delete.response(tt), mf,
                            contrasts.arg = x$contrasts)
@@ -217,11 +218,11 @@ score.lm <- function(x, p=coef(x), data, indiv=FALSE,
 ##'
 ##' @param object A fitted `glm` object.
 ##' @param p Numeric vector of coefficients (defaults to `coef(x)`).
-##' @param data Optional data frame for computing the model matrix and
-##'   response. If missing, the original model matrix from the fitted
-##'   object is used.
-##' @param offset Optional offset vector. If `NULL` (default), the
-##'   offset stored in the fitted model (`x$offset`) is used.
+##' @param data Optional data frame for computing the model matrix. If
+##'   missing, the original model matrix from the fitted object is used.
+##' @param offset Optional offset vector. If `NULL` (default), offsets from
+##'   the model formula and call are evaluated in `data`; if `data` is
+##'   missing, the offset stored in the fitted model (`x$offset`) is used.
 ##' @param type Character; `"response"` (default) returns predictions on
 ##'   the response scale via the inverse link function, `"link"` returns
 ##'   predictions on the linear predictor scale.

@@ -18,12 +18,12 @@ predict_glm(
 
 \item{p}{Numeric vector of coefficients (defaults to \code{coef(x)}).}
 
-\item{data}{Optional data frame for computing the model matrix and
-response. If missing, the original model matrix from the fitted
-object is used.}
+\item{data}{Optional data frame for computing the model matrix. If
+missing, the original model matrix from the fitted object is used.}
 
-\item{offset}{Optional offset vector. If \code{NULL} (default), the
-offset stored in the fitted model (\code{x$offset}) is used.}
+\item{offset}{Optional offset vector. If \code{NULL} (default), offsets from
+the model formula and call are evaluated in \code{data}; if \code{data} is
+missing, the offset stored in the fitted model (\code{x$offset}) is used.}
 
 \item{type}{Character; \code{"response"} (default) returns predictions on
 the response scale via the inverse link function, \code{"link"} returns
