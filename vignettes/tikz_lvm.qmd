@@ -68,7 +68,7 @@ tikz_lvm(m, rows = 2, file="illnessdeath.svg")
 ```{r}
 #| echo: false
 #| eval: !expr exists("has_latex") && has_latex
-fig("illnessdeath.svg")
+fig("illnessdeath.svg", scale=1.5)
 ```
 
 # A multistate model
@@ -267,6 +267,38 @@ fig("side2.svg")
 ```
 
 An empty edge label (`value = ""`) removes the label of an edge.
+
+# A structural equation model example
+
+```{r}
+#| results: hide
+#| eval: !expr exists("has_latex") && has_latex
+m <- lvm(c(y1,y2,y3)~u1, c(z1,z2,z3)~u2, u2 ~ u1 + x, u1 ~ x) |>
+  nodecolor(~y1+y2+y3, value="orange") |>
+  nodecolor(~z1+z2+z3, value="navajowhite1") |>
+  nodecolor(~u1+u2, value=c("lightblue", "lavender"), shape="ellipse") |>
+  nodecolor(~x, value="palegreen3") |>
+  labels(list(y1="$y_1$", y2="$y_2$", y3="$y_3$",
+              z1="$z_1$", z2="$z_2$", z3="$z_3$",
+              u1="$\\eta_1$", u2="$\\eta_2$", x="$x$"))
+
+# Fixed positions of nodes
+rows <- c(y1=1, y2=1, y3=1, z1=1, z2=1, z3=1,
+          u1=2, u2=2, x=3)
+cols <- c(y1=1, y2=2, y3=3, z1=4, z2=5, z3=6,
+          u1=2, u2=5, x=3.5)
+
+tikz_lvm(m, rows = rows, cols = cols,
+         text.size = "Large", xsep = 2,
+         file = "sem.svg")
+```
+
+```{r}
+#| echo: false
+#| eval: !expr exists("has_latex") && has_latex
+fig("sem.svg")
+```
+
 
 # Output
 
