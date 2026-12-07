@@ -120,7 +120,7 @@ if (interactive()) plot(mm)
 nonlinear(m2,type="quadratic") <- eta2~eta1
 a <- twostage(m1,m2,data=d)
 if (interactive()) plot(a)
-if (FALSE)  ## Reduce test timing##'
+if (FALSE)  ## Reduce test timing
 ## Splines
 kn <- c(-1,0,1)
 nonlinear(m2,type="spline",knots=kn) <- eta2~eta1
