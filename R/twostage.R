@@ -152,7 +152,7 @@ uhat <- function(p=coef(model1), model1, data=model.frame(model1), nlobj) {
 ##' a <- twostage(m1,m2,data=d)
 ##' if (interactive()) plot(a)
 
-##' \dontrun{ ## Reduce test timing##'
+##' \dontrun{ ## Reduce test timing
 ##' ## Splines
 ##' kn <- c(-1,0,1)
 ##' nonlinear(m2,type="spline",knots=kn) <- eta2~eta1
