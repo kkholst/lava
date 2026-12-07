@@ -125,6 +125,15 @@ expectation <- function(f, object, data, ..., id, subset, labels = NULL,
   }
 
   # Otherwise we calculate E[f(Z; theta)], with theta estimated by object
+  if (inherits(object, "learner")) {
+    fit <- object$fit
+    if (is.null(fit)) stop("missing model fit: $estimate(data)")
+    if (!inherits(fit, "estimate")) {
+      object <- structure(estimate(fit), fit=object$fit)
+    } else {
+      object <- fit
+    }
+  }
   form <- checkarg(object, f, "p")
   ## Model: parameter estimates and (row-level) influence function
   e <- if (inherits(object, "estimate")) object else estimate(object)
