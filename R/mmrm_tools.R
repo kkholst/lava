@@ -121,6 +121,15 @@ estimate.mmrm <- function(x,
   structure(res, class=c("estimate.mmrm", "estimate"))
 }
 
+#' @export
+print.estimate.mmrm <- function(x, ...) {
+  print.estimate(x)
+  cat("\n")
+  print(x$fit)
+  cat("Covariance structure:\n")
+  print(vec2sigma(coef(x, list=TRUE)$sigma))
+}
+
 #' Conversion between covariance matrices and their upper-triangular elements
 #'
 #' `vec2sigma` constructs symmetric (covariance) matrices from a vector of
