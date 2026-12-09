@@ -266,8 +266,11 @@ vcov.summary.estimate <- function(object, ...) {
 #' e1 <- estimate(coef = 1, IC = scale(rnorm(10)), id = 1:10, labels = "a1")
 #' e2 <- estimate(coef = 2, IC = scale(rnorm(10)), id = 1:10, labels = "a2")
 #'
-#' # concatenating two summary.estimate objects
+#' # concatenating summary.estimate and estimate objects
 #' c(e1, e2)
+#' c(summary(e1), summary(e2))
+#' c(summary(e1), e2)
+#' c(e1, summary(e2))
 #'
 #' # concatenating one summary.estimate object with one numerical variable
 #' ss <- c(summary(e1), niter = 2)
@@ -277,6 +280,13 @@ vcov.summary.estimate <- function(object, ...) {
 c.summary.estimate <- function(...) {
   args <- list(...)
   if (length(args) == 1) return(args[[1]])
+
+  for (i in seq_along(args)) {
+    if (!inherits(args[[i]], "summary.estimate") &&
+        inherits(args[[i]], "estimate")) {
+      args[[i]] <- summary(args[[i]])
+    }
+  }
 
   mask <- sapply(args, function(x) inherits(x, "summary.estimate"))
   summary_objects <- args[mask]

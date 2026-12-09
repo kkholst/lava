@@ -22,8 +22,11 @@ alongside an estimate for use with \code{\link[=sim.default]{sim.default()}}.
 e1 <- estimate(coef = 1, IC = scale(rnorm(10)), id = 1:10, labels = "a1")
 e2 <- estimate(coef = 2, IC = scale(rnorm(10)), id = 1:10, labels = "a2")
 
-# concatenating two summary.estimate objects
+# concatenating summary.estimate and estimate objects
 c(e1, e2)
+c(summary(e1), summary(e2))
+c(summary(e1), e2)
+c(e1, summary(e2))
 
 # concatenating one summary.estimate object with one numerical variable
 ss <- c(summary(e1), niter = 2)
