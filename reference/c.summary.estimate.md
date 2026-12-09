@@ -28,8 +28,26 @@ c(...)
 e1 <- estimate(coef = 1, IC = scale(rnorm(10)), id = 1:10, labels = "a1")
 e2 <- estimate(coef = 2, IC = scale(rnorm(10)), id = 1:10, labels = "a2")
 
-# concatenating two summary.estimate objects
+# concatenating summary.estimate and estimate objects
 c(e1, e2)
+#>    Estimate Std.Err  2.5% 97.5%   P-value
+#> a1        1     0.3 0.412 1.588 8.581e-04
+#> a2        2     0.3 1.412 2.588 2.617e-11
+c(summary(e1), summary(e2))
+#> Concatenated summary.estimate objects: 
+#> ────────────────────────────────────────────────────────────
+#>    Estimate Std.Err  2.5% 97.5%   P-value
+#> a1        1     0.3 0.412 1.588 8.581e-04
+#> a2        2     0.3 1.412 2.588 2.617e-11
+#> ────────────────────────────────────────────────────────────
+c(summary(e1), e2)
+#> Concatenated summary.estimate objects: 
+#> ────────────────────────────────────────────────────────────
+#>    Estimate Std.Err  2.5% 97.5%   P-value
+#> a1        1     0.3 0.412 1.588 8.581e-04
+#> a2        2     0.3 1.412 2.588 2.617e-11
+#> ────────────────────────────────────────────────────────────
+c(e1, summary(e2))
 #>    Estimate Std.Err  2.5% 97.5%   P-value
 #> a1        1     0.3 0.412 1.588 8.581e-04
 #> a2        2     0.3 1.412 2.588 2.617e-11
