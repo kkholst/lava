@@ -278,6 +278,13 @@ c.summary.estimate <- function(...) {
   args <- list(...)
   if (length(args) == 1) return(args[[1]])
 
+  for (i in seq_along(args)) {
+    if (!inherits(args[[i]], "summary.estimate") &&
+        inherits(args[[i]], "estimate")) {
+      args[[i]] <- summary(args[[i]])
+    }
+  }
+
   mask <- sapply(args, function(x) inherits(x, "summary.estimate"))
   summary_objects <- args[mask]
 
