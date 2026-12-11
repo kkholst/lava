@@ -269,3 +269,12 @@ test_that("summary.sim gives NA SE for extras when estimate is explicit", {
   expect_false(is.na(s["SE", "a"]))
   expect_false(is.na(s["SE", "b"]))
 })
+
+test_that("sim.default adds args to attributes", {
+  res <- sim(f, R)
+  expect_equal(attributes(res)$args, list())
+
+  .args <- list(a = 1, b = 2)
+  res <- sim(f, R, args = .args)
+  expect_equal(attributes(res)$args, .args)
+})

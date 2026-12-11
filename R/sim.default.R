@@ -157,6 +157,7 @@ sim.default <- function(x = NULL, R = 100, f = NULL,
     attr(res, "time") <- proc.time() - stm + oldtm
     attr(res, "par.index") <- par.index
     attr(res, "seeds") <- seed_sequence
+    attr(res, "args") <- args
     return(res)
   }, add = TRUE)
   if (inherits(R, c("matrix", "data.frame")) || length(R) > 1) {
