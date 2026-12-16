@@ -37,5 +37,5 @@ Klaus K. Holst
 
 toformula(c("age","gender"), "weight")
 #> c(age, gender) ~ weight
-#> <environment: 0x622d487db700>
+#> <environment: 0x60b91b282350>
 ```
