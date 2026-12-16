@@ -523,7 +523,7 @@ sessionInfo()
     [22] timereg_2.0.7          compiler_4.6.2         codetools_0.2-20
     [25] Rcpp_1.1.2             future_1.83.0          Rgraphviz_2.56.0
     [28] lattice_0.23-1         digest_0.6.39          parallelly_1.50.0
-    [31] parallel_4.6.2         splines_4.6.2          Matrix_1.7-6
+    [31] parallel_4.6.2         splines_4.6.2          Matrix_1.7-8
     [34] RcppArmadillo_15.8.0-1 tools_4.6.2            globals_0.20.0
     [37] survival_3.8-13        BiocGenerics_0.58.1   
 

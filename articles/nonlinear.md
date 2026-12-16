@@ -549,7 +549,7 @@ sessionInfo()
     [22] compiler_4.6.2         codetools_0.2-20       Rcpp_1.1.2
     [25] future_1.83.0          Rgraphviz_2.56.0       lattice_0.23-1
     [28] digest_0.6.39          parallelly_1.50.0      parallel_4.6.2
-    [31] splines_4.6.2          Matrix_1.7-6           RcppArmadillo_15.8.0-1
+    [31] splines_4.6.2          Matrix_1.7-8           RcppArmadillo_15.8.0-1
     [34] tools_4.6.2            globals_0.20.0         survival_3.8-13
     [37] BiocGenerics_0.58.1   
 
