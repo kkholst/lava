@@ -1308,6 +1308,54 @@ est <- targeted::cate(qmod, amod, data=dw, second.order = FALSE)
 #> (Intercept)   0.2008 0.03330 0.1356 0.2661  1.637e-09
 ```
 
+
+# Overview of supported models
+
+| object / model                       | type                                                                                           |
+|:-------------------------------------|:-----------------------------------------------------------------------------------------------|
+| `array`, `matrix`                    | quantiles, e.g. `estimate(x, type="quantile7", probs=c(0.5,0.9)`                               |
+| `glm`, `lm`                          | generalized linear models                                                                      |
+| `MASS::glm.nb`                       | negative binomial regression                                                                   |
+| `lava::ordreg`                       | cumulative link regression models                                                              |
+| `targeted::cate`                     | conditional average treatment effects (one-step estimator)                                     |
+| `lava::lvm`                          | structural equation models                                                                     |
+| `lava::complik`                      | composite-likelihood estimates of SEMs with ordinal or censored outcomes                       |
+| `targeted::ate`                      | average treatment effects (parametric nuisance models)                                         |
+| `targeted::moi`                      | one-step imputation                                                                            |
+| `mmrm::mmrm`                         | mixed models for repeated measures                                                             |
+| `targeted::alean`                    | assumption lean regression                                                                     |
+| `mets::phreg`                        | Cox proportional hazards models with delayed entry (also marginal models for recurrent events) |
+| `mets::phreg_weibull`                | Weibull Cox model with regression on both rate and shape parameters                            |
+| `mets::phreg_rct`                    | covariate adjustment for marginal hazard ratio estimates                                       |
+| `survival::coxph`                    | Cox proportional hazards models (log-hr estimates only)                                        |
+| `lava::expectation`                  | g-computation and simple mean of expressions                                                   |
+| `lava::multinomial`                  | contingency tables `estimate(data.frame)` with data.frame of factors                           |
+| `mets::mlogit`                       | multinomial regression                                                                         |
+| `mets::cumoddsreg`                   | cumulative odds regression                                                                     |
+| `lava::mvnmix`                       | Gaussian mixture models                                                                        |
+| `lava::measurement_error`            | measurement error (error-in-variable) models                                                   |
+| `lava::twostage`, `lava::twostageCV` | two-stage estimators of non-linear latent variable models                                      |
+| `polle:policy_eval`                  | policy learning and evaluation                                                                 |
+| `mets::cifreg`                       | cumulative incidence regression (competing risks)                                              |
+| `mets::cifregFG`                     | Fine-Gray models                                                                               |
+| `mets::recreg`                       | Ghosh-Lin estimator for recurrent events                                                       |
+| `targeted::riskreg`                  |                                                                                                |
+| `targeted::estimate_truncatedscore`  | composite endpoints                                                                            |
+| `mets::rmst_phreg`                   | restricted mean survival time regression                                                       |
+| `mets::binreg`, `mets::binregATE`    | binomial regression (censored outcomes)                                                        |
+| `lava::mixture`                      | latent variable mixture models                                                                 |
+| `lava::pcor`                         |                                                                                                |
+| `lava::zibreg`                       |                                                                                                |
+| `mets::twinlm`, `mets::bptwin`       |                                                                                                |
+| `mets::biprobit`                     | bivariate probit models                                                                        |
+| `mets::recurrent_marginal`           |                                                                                                |
+| `mets::WA_reg`, `WA_recurrent`       |                                                                                                |
+| `mets::brier`, `mets::brier_binreg`  |                                                                                                |
+| `mets::cif`                          |                                                                                                |
+| `mets::cif_yearslost`                |                                                                                                |
+| `mets::survivalG`                    |                                                                                                |
+| `mets::resmeanATE`                   |                                                                                                |
+
 # SessionInfo
 
 ```{r sessionInfo}
