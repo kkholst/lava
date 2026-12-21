@@ -1,6 +1,6 @@
 # Changelog
 
-## lava (development version)
+## lava 1.12
 
 - New function `tikz_lvm` creating TikZ code (or an svg/pdf figure) of
   the graph of an `lvm` model. See the new vignette “Drawing lava models

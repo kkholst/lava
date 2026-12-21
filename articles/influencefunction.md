@@ -1305,7 +1305,7 @@ example consider the `logit` function
 lava::logit
 #> function (p) 
 #> log(p) - log1p(-p)
-#> <bytecode: 0x5b280e3c01d0>
+#> <bytecode: 0x5588170888a0>
 #> <environment: namespace:lava>
 logit(b)
 #>   Estimate Std.Err   2.5% 97.5% P-value
@@ -1923,23 +1923,23 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] survival_3.8-13 lava_1.11.9000 
+#> [1] survival_3.8-13 lava_1.12      
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] Matrix_1.7-8           future.apply_1.21.0    jsonlite_2.0.0        
 #>  [4] dplyr_1.2.1            compiler_4.6.2         tidyselect_1.2.1      
 #>  [7] Rcpp_1.1.2             parallel_4.6.2         tidyr_1.3.2           
-#> [10] globals_0.20.0         splines_4.6.2          yaml_2.3.12           
+#> [10] globals_0.21.0         splines_4.6.2          yaml_2.3.12           
 #> [13] fastmap_1.2.0          lattice_0.23-1         R6_2.6.1              
 #> [16] generics_0.1.4         knitr_1.52             backports_1.5.1       
 #> [19] MASS_7.3-66            tibble_3.3.1           future_1.83.0         
 #> [22] pillar_1.11.1          rlang_1.3.0            broom_1.0.13          
-#> [25] xfun_0.63              otel_0.3.0             cli_3.6.6             
+#> [25] xfun_0.64              otel_0.3.0             cli_3.6.6             
 #> [28] magrittr_2.0.5         digest_0.6.39          grid_4.6.2            
 #> [31] mvtnorm_1.5-0          geepack_1.3.13         lifecycle_1.0.5       
-#> [34] RcppArmadillo_15.8.0-1 timereg_2.0.7          vctrs_0.7.4           
+#> [34] RcppArmadillo_15.8.1-1 timereg_2.0.7          vctrs_0.7.4           
 #> [37] evaluate_1.0.5         glue_1.8.1             numDeriv_2016.8-1.1   
-#> [40] listenv_1.1.0          codetools_0.2-20       parallelly_1.50.0     
+#> [40] listenv_1.2.0          codetools_0.2-20       parallelly_1.50.0     
 #> [43] purrr_1.3.0            rmarkdown_2.32         pkgconfig_2.0.3       
 #> [46] tools_4.6.2            htmltools_0.5.9        mets_1.3.12
 ```

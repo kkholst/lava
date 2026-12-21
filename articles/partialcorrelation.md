@@ -510,13 +510,13 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] lava_1.11.9000
+    [1] lava_1.12
 
     loaded via a namespace (and not attached):
      [1] mets_1.3.12            progressr_1.1.0        cli_3.6.6
-     [4] knitr_1.52             rlang_1.3.0            xfun_0.63
+     [4] knitr_1.52             rlang_1.3.0            xfun_0.64
      [7] otel_0.3.0             generics_0.1.4         jsonlite_2.0.0
-    [10] future.apply_1.21.0    listenv_1.1.0          htmltools_0.5.9
+    [10] future.apply_1.21.0    listenv_1.2.0          htmltools_0.5.9
     [13] graph_1.90.0           stats4_4.6.2           rmarkdown_2.32
     [16] grid_4.6.2             evaluate_1.0.5         fastmap_1.2.0
     [19] mvtnorm_1.5-0          numDeriv_2016.8-1.1    yaml_2.3.12
@@ -524,7 +524,7 @@ sessionInfo()
     [25] Rcpp_1.1.2             future_1.83.0          Rgraphviz_2.56.0
     [28] lattice_0.23-1         digest_0.6.39          parallelly_1.50.0
     [31] parallel_4.6.2         splines_4.6.2          Matrix_1.7-8
-    [34] RcppArmadillo_15.8.0-1 tools_4.6.2            globals_0.20.0
+    [34] RcppArmadillo_15.8.1-1 tools_4.6.2            globals_0.21.0
     [37] survival_3.8-13        BiocGenerics_0.58.1   
 
 ## Bibliography
