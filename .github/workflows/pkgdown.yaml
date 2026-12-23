@@ -26,7 +26,7 @@ jobs:
       - name: Generate custom token
         id: generate-token
         if:  ${{ inputs.generate_token }}
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.TOKEN_APP_ID }}
           private-key: ${{ secrets.TOKEN_APP_PRIVATE_KEY }}
@@ -34,21 +34,21 @@ jobs:
       - name: Package specific setup
         if:  ${{ inputs.use_local_setup_action }}
         uses: ./.github/actions/setup
-      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
       - name: Install libpoppler-cpp-dev # required to install pdftools (R pkg)
         run: sudo apt-get install -y pandoc libcurl4-openssl-dev libharfbuzz-dev libfribidi-dev libpoppler-cpp-dev
 
-      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         env:
           GITHUB_PAT: ${{ steps.generate-token.outputs.token || secrets.GITHUB_TOKEN }}
         with:
           extra-packages: 'any::pkgdown, any::devtools, local::.'
           needs: website
-      - uses: r-lib/actions/setup-tinytex@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - uses: r-lib/actions/setup-tinytex@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
       - name: Install LaTeX packages for tikz_lvm
         run: 'tinytex::tlmgr_install(c("standalone", "pgf", "preview", "varwidth", "multido", "dvisvgm"))'
         shell: 'Rscript {0}'
@@ -63,7 +63,7 @@ jobs:
           branch: gh-pages
           folder: docs
       - name: Add pkgdown PR Comment
-        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v2
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v2
         if: github.event_name == 'pull_request'
         with:
           recreate: true
