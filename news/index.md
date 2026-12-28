@@ -2,6 +2,8 @@
 
 ## lava 1.12
 
+CRAN release: 2026-12-21
+
 - New function `tikz_lvm` creating TikZ code (or an svg/pdf figure) of
   the graph of an `lvm` model. See the new vignette “Drawing lava models
   with TikZ”.
